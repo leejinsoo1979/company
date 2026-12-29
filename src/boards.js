@@ -7,7 +7,7 @@ const questions = [
     '학습자의 입장에서 고민하고 동료와 함께 수업과 서비스를 개선할 수 있는 분을 기다립니다.',
   ],
   [
-    '다른 계열사나 직무로 이동할 수 있나요?',
+    '다른 부서나 직무로 이동할 수 있나요?',
     '조직의 채용 수요와 개인의 경험을 고려해 사내 공모나 면담을 통해 이동을 검토합니다.',
   ],
   [
@@ -33,7 +33,7 @@ export function boardPage(key) {
     faq = key === 'faq'
   return `<section class="wrap board">
     <form class="search">
-      ${faq ? '' : `<select aria-label="그룹사"><option value="">${jobs ? '그룹사 선택' : '전체'}</option>${options(categories)}</select>`}
+      ${faq ? '' : `<select aria-label="분야"><option value="">${jobs ? '분야 선택' : '전체'}</option>${options(categories)}</select>`}
       ${jobs ? `<select aria-label="직무"><option value="">직무 선택</option>${options(['교육부', '운영부', '인사', '회계'])}</select>` : ''}
       <label><input type="search" placeholder="검색어를 입력해주세요." aria-label="검색어"><button aria-label="검색"></button></label>
     </form>
@@ -70,10 +70,7 @@ export function setupBoard(key) {
   }
   if (key === 'recruit') {
     const name = new URLSearchParams(location.search).get('group') || ''
-    const match =
-      categories.find((cat) => name.includes(cat)) ||
-      (['BLER', 'inKEG'].includes(name) ? (name === 'BLER' ? '블러' : '인케이지') : '')
-    group.value = match
+    group.value = categories.includes(name) ? name : ''
     document.querySelectorAll('.tabs button').forEach((b, i) => {
       b.setAttribute('aria-pressed', i === 0)
       b.onclick = () => {
@@ -116,7 +113,7 @@ export function article(key, id, folder) {
       <div><span>${item.category}${item.date ? ' &nbsp; ' + item.date : ''}</span><h1>${item.title}</h1></div>
     </div>
     <div class="body-copy"><p>${item.body}</p>
-      ${picture(item.image, item.title)}
+      ${picture(item.detailImage || item.image, item.title)}
       <small>이 페이지의 이미지는 이해를 돕기 위해 AI로 생성했습니다.</small>
       <div class="post-links">
         ${index > 0 ? `<a href="${list[index - 1].href}">← 이전 글</a>` : '<span></span>'}
@@ -128,12 +125,12 @@ export function article(key, id, folder) {
 }
 
 const videos = [
-  ['news6', '미국 월드챔피언십 결과 발표', 'EPSiWHzD-kc'],
-  ['brand2', '게임잼 2화 · 사흘 만에 완성한 게임', 'NLz8l8QtqMc'],
-  ['art2', '게임잼 1화 · 팀을 만나다', 'W7TcjLAFwok'],
-  ['news10', '올댓뷰티아카데미 학생들의 섬세한 손길', 'PK7TBAHmSnw'],
-  ['feature1', '부산마리나셰프챌린지 현장', 'JKGhaL-RQR0'],
-  ['news3', '세계 대회에서 만난 친구들', '_5Qw92naYpg'],
+  ['brand1', '시각 디자인, 아이디어에서 한 장의 작품까지', 'design'],
+  ['game-art', '게임 속 세계를 만드는 과정', 'game'],
+  ['team-workshop', '동료와 함께하는 팀 프로젝트', 'team'],
+  ['brand3', '메이크업과 헤어로 표현하는 스타일', 'beauty'],
+  ['brand5', '조리부터 플레이팅까지', 'cook'],
+  ['brand6', '항공서비스 실습으로 준비하는 비행', 'airline'],
 ]
 const works = [
   '호랑이와 모란',
@@ -154,7 +151,6 @@ export function media(key) {
       )
       .join('')}
     </div>
-    ${isVideo ? '<a class="all-videos" href="https://www.youtube.com/@koreaedugrouptv/videos" target="_blank" rel="noopener">더보기 ↗</a>' : ''}
     <dialog class="viewer"><button aria-label="닫기">×</button><div></div></dialog>
   </section>`
 }
@@ -165,7 +161,7 @@ export function setupMedia(key) {
       (el.onclick = () => {
         const [image, title, video] = (key === 'video' ? videos : works)[el.dataset.index]
         dialog.querySelector('div').innerHTML =
-          `${video ? `<iframe title="${title}" allowfullscreen src="https://www.youtube-nocookie.com/embed/${video}"></iframe>` : picture(image, title, 'eager')}<h3>${title}</h3>${video ? `<a href="https://www.youtube.com/watch?v=${video}" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>` : ''}`
+          `${video ? `<video aria-label="${title}" controls autoplay muted playsinline src="/videos/${video}.mp4"></video>` : picture(image, title, 'eager')}<h3>${title}</h3>`
         dialog.showModal()
       }),
   )

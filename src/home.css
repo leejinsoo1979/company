@@ -5,7 +5,10 @@
   background: #fff;
 }
 .hero .swiper-wrapper {
-  height: min(100vh, 56.25vw);
+  height: 100%;
+}
+.hero .swiper-slide img {
+  object-position: var(--focus) center;
 }
 .hero .swiper-slide:after {
   content: '';
@@ -16,7 +19,7 @@
 }
 .hero-title {
   position: absolute;
-  bottom: max(15vh, calc(100vh - 56.25vw + 45px));
+  bottom: max(15vh, 110px);
   left: 70px;
   z-index: 3;
   pointer-events: none;
@@ -37,7 +40,7 @@
   position: absolute;
   z-index: 4;
   left: 70px;
-  bottom: max(60px, calc(100vh - 56.25vw + 10px));
+  bottom: 60px;
   gap: 20px;
 }
 .dots span {
@@ -331,9 +334,6 @@
   .hero.swiper,
   .hero .swiper-wrapper {
     height: 650px;
-  }
-  .hero .swiper-slide img {
-    object-position: var(--focus) center;
   }
   .hero-title {
     bottom: 20px;

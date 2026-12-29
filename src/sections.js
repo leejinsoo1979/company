@@ -1,41 +1,41 @@
-import { siteName, brands, family, boards } from './data'
+import { siteName, brands, categories, boards } from './data'
 import { picture, card } from './layout'
 import timeline from './history.json'
 
 export const heroData = {
   introduce: [
     `${siteName}<br>Creating Talent`,
-    'company1',
-    '<strong>세상이 원하는 사람을 만들다</strong>각자의 재능을 발견하고 실무에서 자신 있게 펼칠 수 있도록<br>배움에서 취업까지 함께합니다.',
+    'campus',
+    '<strong>배운 것을 내 일로 만드는 과정</strong>각자의 재능을 발견하고 실무에서 자신 있게 펼칠 수 있도록<br>배움에서 취업까지 함께합니다.',
   ],
   global: ['Globalization of<br>Professional education', 'company3'],
-  activity: ['Connecting People.<br>Creating Impact.', 'company2'],
-  library: ['Connecting People.<br>Creating Impact.', 'hero4'],
-  press: ['Our Stories<br>in the Media', 'company1'],
+  activity: ['Connecting People.<br>Creating Impact.', 'lecture'],
+  library: ['Connecting People.<br>Creating Impact.', 'hero3'],
+  press: ['Our Stories<br>in the Media', 'creative-press'],
   exhibition: ['The Moment<br>You Reach the World', 'art6'],
-  video: ['Stories Rooted<br>in People', 'hero3'],
-  sustainable_01: ['Learning Starts<br>with Sharing', 'company4'],
-  sustainable_02: ['Grow Today,<br>Lead Tomorrow', 'company3'],
-  sustainable_03: ['Today’s learning,<br>Tomorrow’s impact', 'hero4'],
-  sustainable_04: ['Slow Steps,<br>Lasting Change', 'company2'],
+  video: ['Stories Rooted<br>in People', 'studio-camera'],
+  sustainable_01: ['Learning Starts<br>with Sharing', 'sharing'],
+  sustainable_02: ['Grow Today,<br>Lead Tomorrow', 'green-campus'],
+  sustainable_03: ['Today’s learning,<br>Tomorrow’s impact', 'pet-park'],
+  sustainable_04: ['Slow Steps,<br>Lasting Change', 'seoul-evening'],
   index: [
     'People First<br>Future Connected',
-    'company2',
+    'career-hall',
     '교육의 내일을 함께 만드는 사람들.<br>우리와 함께 성장할 동료를 기다립니다.',
   ],
   life: [
     'Grow Together,<br>Learn Always',
-    'company4',
+    'work-lounge',
     '사내 교육과 직무 개발, 새로운 분야에 도전할 기회.<br>동료와 함께 배우며 성장하는 일터를 만듭니다.',
   ],
   story: [
     'Stories That<br>Shape Us',
-    'hero4',
+    'team-workshop',
     `서로 다른 길을 걸어온 사람들이 만나<br>${siteName}의 오늘을 만들어가는 이야기입니다.`,
   ],
   recruit: [
     'Find Your Fit,<br>Build the Future',
-    'company1',
+    'interview',
     '각 분야에서 활약하는 동료들과 함께<br>당신의 역량을 펼칠 자리를 찾아보세요.',
   ],
   information: [
@@ -45,7 +45,7 @@ export const heroData = {
   ],
   faq: [
     'Your Career,<br>Our Commitment',
-    'company2',
+    'hero4',
     '지원과 면접, 근무 환경에 대해 자주 묻는 질문을 모았습니다.',
   ],
 }
@@ -56,12 +56,12 @@ const stories = {
       'People First,<br>Future Connected',
       '배움의 중심에는 사람이 있습니다',
       '무엇을 만들고 싶은지, 어떤 일을 하고 싶은지 묻는 것에서 교육을 시작합니다. 스스로 정한 목표에 맞춰 수업과 실습, 피드백을 이어갑니다.',
-      'hero4',
+      'team-workshop',
     ],
     [
-      '2006 — 2025',
-      '한 곳의 교실에서 전국의 캠퍼스로',
-      '강남의 컴퓨터아트학원에서 시작해 디자인과 게임, 뷰티, 요리 등 다양한 분야의 전문 교육으로 영역을 넓혔습니다.',
+      'Learning Paths',
+      '관심사에서 출발하는 진로 탐색',
+      '디자인과 게임개발, 뷰티, 요리 등 아홉 가지 분야에서 자신의 관심사와 진로에 맞는 교육과정을 찾을 수 있습니다.',
       'company4',
     ],
     [
@@ -88,7 +88,7 @@ const stories = {
       'Global Partnership',
       '해외 교육 협력',
       '국가별 산업 환경과 학습자의 목표를 반영한 교육과정을 운영하고 현지 취업과 연계합니다.',
-      'company2',
+      'seoul-evening',
     ],
     [
       'Global Challenge',
@@ -130,7 +130,7 @@ const stories = {
       'Change Begins',
       '작은 배움에서 시작되는 변화',
       '처음 손에 쥔 도구, 첫 번째 실습, 첫 고객과의 만남. 하나의 경험이 다음 도전에 필요한 자신감이 됩니다.',
-      'hero2',
+      'pet-trim',
     ],
     [
       'Impact',
@@ -143,8 +143,8 @@ const stories = {
     [
       `${siteName} Benefits`,
       '배우고 싶은 분야에 도전하세요',
-      '업무 밖의 관심사도 배움으로 이어질 수 있도록 계열 교육 브랜드의 수업과 가족 수강 혜택을 지원합니다.',
-      'hero2',
+      '업무 밖의 관심사도 배움으로 이어질 수 있도록 다양한 교육 분야를 소개합니다.',
+      'pastry',
     ],
     [
       'Life Support',
@@ -178,30 +178,30 @@ export function editorial(key) {
 }
 
 export function brandBody(brand) {
-  const [path, label, , slogan, title, description, courses, , site] = brand
+  const [path, label, , slogan, title, description, courses] = brand
   const collection = {
-    design: ['brand1', 'art2', 'news5'],
-    game: ['art9', 'art6', 'hero3'],
+    design: ['brand1', 'art2', 'creative-press'],
+    game: ['brand2', 'art6', 'hero3'],
     beauty: ['news4', 'art1', 'brand3'],
-    ai: ['brand9', 'news5', 'company2'],
-    cook: ['news12', 'feature1', 'news8'],
+    ai: ['brand4', 'brand9', 'lecture'],
+    cook: ['news12', 'pastry', 'news8'],
     airline: ['brand6', 'news3', 'news14'],
-    entertainment: ['news15', 'news9', 'brand7'],
-    pet: ['brand8', 'company4', 'hero4'],
-    online: ['art2', 'hero4', 'hero3'],
+    entertainment: ['studio-camera', 'performance', 'brand7'],
+    pet: ['pet-trim', 'pet-park', 'brand8'],
+    online: ['brand9', 'studio-camera', 'art2'],
   }
   return `<section class="brand-copy">
     <div><h2>${slogan}</h2><h3>${title}</h3><p>${description}</p></div>
     <div class="triptych">${collection[path].map((image) => `<div class="cut">${picture(image)}</div>`).join('')}</div>
     <h2>${label} 교육과정</h2><p>${courses}</p>
-    <a class="academy" target="_blank" rel="noopener" href="https://${family[site][1]}/">${family[site][0]} <span>↗</span></a>
+    <a class="academy" href="/cooperation/index.asp#coop-inquiry">${label} 교육 제휴 문의 <span>→</span></a>
   </section>`
 }
 
 export function historyPage() {
   return `<section class="history-banner">${picture('company1', '', 'eager')}<div>
-    <h1>2006</h1><p>한 사람의 성장을 응원하는 마음으로<br>첫 교실의 문을 열었습니다.</p>
-    <h2>2025</h2><p>이제 더 많은 분야에서<br>새로운 시작을 함께합니다.</p>
+    <h1>History</h1><p>${siteName} 연혁</p>
+    ${Object.keys(timeline).length ? '' : '<p>등록된 연혁이 없습니다.</p><a href="/company/introduce.asp">기업소개 보기 →</a>'}
   </div></section>
   <div class="timeline">${Object.entries(timeline)
     .reverse()
@@ -216,10 +216,10 @@ export function recruiting() {
   return `<div class="wrap hiring"><h2>Our Stories</h2>
     <div class="grid">${boards.story.slice(0, 3).map(card).join('')}</div>
     <h2>Now Hiring</h2>
-    <div class="openings">${[`${siteName} 본사`, 'BLER', 'inKEG', ...family.slice(0, 10).map((row) => row[0])]
+    <div class="openings">${categories
       .map(
         (name) => `
-      <a href="/recruitment/recruit.asp?group=${encodeURIComponent(name)}">${name}<span>진행 중 공고 <b>0</b>건 ↗</span></a>`,
+      <a href="/recruitment/recruit.asp?group=${encodeURIComponent(name)}">${name === '본사' ? siteName + ' 본사' : name}<span>진행 중 공고 <b>0</b>건 ↗</span></a>`,
       )
       .join('')}</div></div>`
 }

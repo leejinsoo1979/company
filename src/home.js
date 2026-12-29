@@ -5,6 +5,14 @@ import 'swiper/css/effect-fade'
 import { $, picture, card } from './layout'
 import { siteName, brands, connection, highlights, growth, press, tomorrow } from './data'
 
+const heroSlides = [
+  { image: 'glass-towers', alt: '푸른 하늘 아래 햇빛이 비치는 유리 외벽 빌딩', focus: 52 },
+  { image: 'team-workshop', alt: '작업실에서 사진 인쇄물을 함께 검토하는 수강생들', focus: 77 },
+  { image: 'hero3', alt: '디지털 아트 실습', focus: 49 },
+  { image: 'studio-camera', alt: '무용수의 동작을 카메라로 담는 영상 촬영 실습', focus: 51 },
+  { image: 'hero5', alt: '항공서비스 실습', focus: 49 },
+]
+
 function arrows(hero = false) {
   return `<div class="arrows">
     <button class="prev" aria-label="이전 슬라이드"></button>
@@ -20,7 +28,7 @@ function carousel(name, content, list) {
     </div></div>
   </section>`
 }
-const newsText = (item) => `<div><h3>${item.title}</h3><time>${item.date}</time></div>`
+const newsText = (item) => `<div><h3>${item.title}</h3>${item.date ? `<time>${item.date}</time>` : ''}</div>`
 const news = `<section class="news">
   <h2>Newsroom</h2>
   <div class="news-grid">
@@ -37,12 +45,12 @@ const news = `<section class="news">
 </section>`
 
 export function home() {
-  return `<section class="hero swiper" aria-label="${siteName} 교육 현장">
+  return `<section class="hero swiper" aria-label="${siteName} 메인 배너">
     <div class="swiper-wrapper">
-      ${['메이크업 수업', '요리대회 준비', '디지털 아트 실습', '협업 프로젝트', '항공서비스 실습']
+      ${heroSlides
         .map(
-          (name, i) => `
-        <div class="swiper-slide" style="--focus:${[58, 56, 49, 61, 49][i]}%">${picture('hero' + (i + 1), name, 'eager')}</div>`,
+          ({ image, alt, focus }, index) => `
+        <div class="swiper-slide" style="--focus:${focus}%">${picture(image, alt, 'eager', index === 0 ? 'high' : 'low')}</div>`,
         )
         .join('')}
     </div>
@@ -68,7 +76,7 @@ export function home() {
       ${brands.map(([path, name], i) => `<div><a href="/brand/${path}.asp">${picture('brand' + (i + 1), name)}<span>${name} ↗</span></a></div>`).join('')}
     </div>
   </section>
-  ${carousel('Growth', '새로운 지식은 세상을 보는 시야를 넓혀 줍니다.<br>함께 배우고 도전하며 한 걸음씩 성장한 수강생들의 이야기를 전합니다.<br><b>교실에서 갈고닦은 실력으로</b> 세계 무대에 섰습니다.', growth)}
+  ${carousel('Growth', '새로운 지식은 세상을 보는 시야를 넓혀 줍니다.<br>함께 배우고 도전하며 한 걸음씩 성장한 수강생들의 이야기를 전합니다.<br><b>교실에서 갈고닦은 실력으로</b> 더 큰 무대를 준비합니다.', growth)}
   ${news}
   ${carousel('Sustainable Tomorrow', '오늘 우리가 나누는 경험은 누군가의 내일에 힘이 됩니다.<br><b>동료와 이웃이 함께 성장할 수 있는 자리를 만들어 갑니다.</b>', tomorrow)}`
 }

@@ -109,10 +109,14 @@ header.hide:not(:focus-within, :hover) {
 }
 .mark {
   width: 214px;
-  display: block;
+  aspect-ratio: 2072 / 448;
+  display: flex;
+  align-items: center;
   flex: none;
 }
 .mark img {
+  /* Preserve the wordmark size and the original link area. */
+  width: calc(100% * 1912 / 2072);
   height: auto;
   filter: var(--logo-filter, none);
 }

@@ -14,6 +14,21 @@
   inset: 0;
   z-index: -2;
 }
+.subhero.recruit > img,
+.subhero.activity > img,
+.subhero.entertainment > img {
+  object-position: 69% center;
+}
+.subhero.sustainable_01 > img,
+.subhero.game > img,
+.subhero.online > img {
+  object-position: 65% center;
+}
+.subhero.story > img,
+.subhero.life > img,
+.subhero.ai > img {
+  object-position: 76% center;
+}
 .subhero:after,
 .history-banner:after {
   content: '';
@@ -149,12 +164,13 @@
   min-height: 100vh;
   padding: 100px 12%;
 }
-.history-banner h1,
-.history-banner h2 {
-  font-size: 110px;
+.history-banner h1 {
+  font-size: clamp(54px, 10vw, 110px);
 }
-.history-banner h2 {
-  margin-top: 65px;
+.history-banner a {
+  display: inline-block;
+  margin-top: 32px;
+  font-weight: 700;
 }
 .history-banner p {
   font-size: 21px;
@@ -167,6 +183,9 @@
 }
 .timeline {
   padding: 90px 20px;
+}
+.timeline:empty {
+  display: none;
 }
 .timeline section {
   display: flex;
@@ -303,16 +322,6 @@
 .media .card h3 {
   opacity: 1;
 }
-.all-videos {
-  display: block;
-  width: 240px;
-  line-height: 66px;
-  margin: 80px auto 0;
-  background: white;
-  color: black;
-  text-align: center;
-  border-radius: 40px;
-}
 .viewer {
   margin: auto;
   width: min(94vw, 960px);
@@ -335,7 +344,10 @@
   max-height: 68vh;
   object-fit: contain;
 }
-.viewer iframe {
+.viewer video {
+  display: block;
+  max-height: 68vh;
+  background: black;
   width: 100%;
   aspect-ratio: 16/9;
   border: 0;
@@ -464,7 +476,7 @@
   margin-top: 25px;
 }
 .cooperation .subhero > div > a,
-.pdf {
+.profile {
   display: inline-block;
   margin: 30px 8px 0 0;
   padding: 15px 28px;
@@ -473,7 +485,7 @@
   font-weight: bold;
   border: 1px solid white;
 }
-.cooperation .subhero > div > a.pdf {
+.cooperation .subhero > div > a.profile {
   background: transparent;
   color: white;
 }
@@ -488,6 +500,7 @@
   font-size: 44px;
 }
 #coop-inquiry {
+  scroll-margin-top: 80px;
   background: #171717;
   color: white;
   display: grid;
@@ -537,6 +550,12 @@
   .subhero > div,
   .subhero.brand > div {
     padding: 140px 20px;
+  }
+  .subhero:is(.life, .story, .index, .recruit, .activity, .sustainable_01) {
+    align-items: end;
+  }
+  .subhero:is(.life, .story, .index, .recruit, .activity, .sustainable_01) > div {
+    padding-bottom: 50px;
   }
   .subhero:is(.brand, .introduce) {
     min-height: 500px;
@@ -645,7 +664,7 @@
     grid-template-columns: 100%;
   }
   .cooperation .subhero > div > a,
-  .pdf {
+  .profile {
     padding: 10px 14px;
     font-size: 15px;
   }
@@ -661,10 +680,6 @@
   }
   .timeline section h2 {
     margin-bottom: 26px;
-  }
-  .history-banner h1,
-  .history-banner h2 {
-    font-size: 72px;
   }
   .history-banner p {
     font-size: 17px;

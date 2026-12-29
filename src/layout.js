@@ -1,8 +1,8 @@
-import { siteName, menu, family } from './data.js'
+import { siteName, menu, brands } from './data.js'
 
 export const $ = (selector) => document.querySelector(selector)
-export const picture = (name, alt = '', loading = 'lazy') =>
-  `<img src="/images/${name}.webp?v=2" alt="${alt}" loading="${loading}" decoding="async">`
+export const picture = (name, alt = '', loading = 'lazy', priority = 'auto') =>
+  `<img src="/images/${name}.webp?v=2" alt="${alt}" loading="${loading}" fetchpriority="${priority}" decoding="async">`
 export const card = ({ image, title, href, body }) => `
   <a class="card" href="${href}">
     <div class="cut">${picture(image)}</div><h3>${title}</h3>${body ? `<p>${body}</p>` : ''}
@@ -11,7 +11,7 @@ const svg = (path) =>
   `<svg aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">${path}</svg>`
 export const house = svg('<path d="M2 11 12 2l10 9v11h-7v-7H9v7H2z"/>')
 const logo = `<a class="mark" aria-label="${siteName} 홈" href="/">
-  <img src="/brand/next-korea.svg?v=4" alt="${siteName}" width="2072" height="448">
+  <img src="/brand/next-korea.svg?v=6" alt="${siteName}" width="1912" height="288">
 </a>`
 const mail = svg('<path d="M1 1h22v15l-7 7H1z M1 1l11 11L23 1"/>')
 const close = svg('<path d="m1 1 22 22M23 1 1 23"/>')
@@ -32,7 +32,7 @@ export const header = `
         )
         .join('')}
     </nav>
-    <a href="mailto:woo9to9@koreaedugroup.com" class="mail" aria-label="이메일 문의">${mail}</a>
+    <a href="/cooperation/index.asp#coop-inquiry" class="mail" aria-label="제휴 문의">${mail}</a>
     <button class="hamburger" aria-haspopup="dialog" aria-label="전체 메뉴"><i></i></button>
   </header>
   <dialog class="sitemap" aria-label="전체 메뉴">
@@ -51,16 +51,16 @@ export const header = `
 export const footer = `
   <footer>
     <div>
-      <div>${logo}<p>서울 강남구 언주로97길 7, 3~5F<span>대표이사 김영우</span></p>© ${siteName}</div>
+      <div>${logo}<p>서울 강남구 언주로97길 7, 3~5F<span>대표이사 이진수</span></p>© ${siteName}</div>
       <div class="footer-links">
         <a href="/company/privacy.asp">개인정보처리방침</a>
         <div>
           <a href="/" aria-label="홈">${house}</a>
-          <a href="https://www.youtube.com/@koreaedugrouptv" aria-label="유튜브">${svg('<rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path fill="white" stroke="none" d="M10 8v8l6-4z"/>')}</a>
-          <a href="https://www.instagram.com/koreaedugroup_official/" aria-label="인스타그램">${svg('<rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".5"/>')}</a>
+          <a href="/mediaroom/video.asp" aria-label="영상콘텐츠">${svg('<rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path fill="white" stroke="none" d="M10 8v8l6-4z"/>')}</a>
+          <a href="/mediaroom/library.asp" aria-label="이미지 라이브러리">${svg('<rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="8" cy="8" r="2"/><path d="m3 18 5-5 3 3 5-6 6 7"/>')}</a>
         </div>
-        <select id="family" aria-label="패밀리사이트"><option value="">패밀리사이트</option>
-          ${family.map(([title, url]) => `<option value="https://${url}/">${title}</option>`).join('')}
+        <select id="family" aria-label="교육 분야 바로가기"><option value="">교육 분야 바로가기</option>
+          ${brands.map(([path, title]) => `<option value="/brand/${path}.asp">${title}</option>`).join('')}
         </select>
       </div>
     </div>
@@ -95,7 +95,7 @@ export function setupLayout() {
       }),
   )
   $('#family').onchange = (e) => {
-    if (e.target.value) window.open(e.target.value, '_blank', 'noopener')
+    if (e.target.value) location.assign(e.target.value)
     e.target.selectedIndex = 0
   }
 }

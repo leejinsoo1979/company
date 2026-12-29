@@ -1,14 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2072" height="448" viewBox="0 0 2072 448" fill="#000" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1912" height="288" viewBox="0 0 1912 288" fill="#000" role="img">
   <title>NEXT : KOREA</title>
-  <g transform="scale(2.17475728)">
+  <g transform="scale(1.39805825)">
     <path id="E" transform="matrix(.866 -.5 .866 .5 3.4 50)" d="M0 0H100V24H25V38H87V62H25V76H100V100H0Z"/>
     <path id="N" transform="matrix(.866 .5 0 1 0 56)" d="M0 100V0H24L75 54V0H100V100H76L25 46V100Z"/>
-    <g transform="matrix(.866 -.5 0 1 93.4 106)">
-      <path id="X" d="M0 0H19L27.5 28 36 0H55L37.5 50 55 100H36L27.5 72 19 100H0L17.5 50Z"/>
-      <path id="T" d="M63 0H100V23H91V100H70V23H55Z"/>
-    </g>
+    <path id="X" transform="matrix(.866 -.5 0 1 93.4 106)" d="M0 0H32L50 29 68 0H100L66 50 100 100H68L50 71 32 100H0L34 50Z"/>
   </g>
-  <g transform="translate(-56 30.5)" fill-rule="evenodd">
+  <g transform="translate(-216 -49.5)" fill-rule="evenodd">
     <path d="M534 276V111H577L651 202V111H696V276H654L579 184V276Z"/>
     <path d="M718 111H851V149H763V175H842V212H763V238H851V276H718Z"/>
     <path d="M864 111H917L945 155 975 111H1028L973 190 1029 276H975L944 226 910 276H857L916 190Z"/>
