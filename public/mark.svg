@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 0 206 206">
+  <title>NEXT : KOREA</title>
+  <style>svg{fill:#000}@media(prefers-color-scheme:dark){svg{fill:#fff}}</style>
+    <path id="E" transform="matrix(.866 -.5 .866 .5 3.4 50)" d="M0 0H100V24H25V38H87V62H25V76H100V100H0Z"/>
+    <path id="N" transform="matrix(.866 .5 0 1 0 56)" d="M0 100V0H24L75 54V0H100V100H76L25 46V100Z"/>
+    <g transform="matrix(.866 -.5 0 1 93.4 106)">
+      <path id="X" d="M0 0H19L27.5 28 36 0H55L37.5 50 55 100H36L27.5 72 19 100H0L17.5 50Z"/>
+      <path id="T" d="M63 0H100V23H91V100H70V23H55Z"/>
+    </g>
+</svg>
